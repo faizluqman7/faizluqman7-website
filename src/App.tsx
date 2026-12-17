@@ -14,6 +14,7 @@ import NavBar from "./components/NavBar.tsx";
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import WorkExperience from "./components/WorkExperience.tsx";
 import InteractiveGraph from "./components/InteractiveGraph.tsx";
+import ErrorBoundary from "./components/ErrorBoundary.tsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,7 +44,9 @@ function App() {
         <ThemeProvider>
             <main className="fullpage-container">
                 <NavBar />
-                <ThreeBackground />
+                <ErrorBoundary>
+                    <ThreeBackground />
+                </ErrorBoundary>
                 <HeroSection onOpenGraph={() => setGraphOpen(true)} />
                 <AboutSection />
                 <TechSection />
@@ -52,10 +55,12 @@ function App() {
                 <Contact />
 
                 {/* Interactive Graph Overlay */}
-                <InteractiveGraph
-                    isOpen={graphOpen}
-                    onClose={() => setGraphOpen(false)}
-                />
+                <ErrorBoundary>
+                    <InteractiveGraph
+                        isOpen={graphOpen}
+                        onClose={() => setGraphOpen(false)}
+                    />
+                </ErrorBoundary>
             </main>
         </ThemeProvider>
     );
